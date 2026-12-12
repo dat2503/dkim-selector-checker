@@ -1,0 +1,9 @@
+# DKIM Selector Checker
+
+Free browser-based public DNS lookup for one explicitly supplied DKIM selector and signing domain.
+Site: https://dat2503.github.io/dkim-selector-checker/
+Source: https://github.com/dat2503/dkim-selector-checker
+
+The tool queries TXT at <selector>._domainkey.<domain>, follows a bounded CNAME chain, and explains published key, revoked, missing, malformed, and DNS error results. It does not discover all selectors or verify email signatures, sending setup, or DMARC alignment. Lookup requests use Google Public DNS directly from the browser.
+
+Authoritative reference: https://datatracker.ietf.org/doc/html/rfc6376#section-3.6.2

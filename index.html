@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free DKIM Selector Checker — TXT and CNAME Lookup</title>
+  <meta name="description" content="Check a DKIM selector's public DNS TXT record and CNAME path. See key, revoked, missing, and malformed record findings. Free, no account required.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#102438">
+  <link rel="canonical" href="https://dat2503.github.io/dkim-selector-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free DKIM Selector Checker">
+  <meta property="og:description" content="Look up one DKIM selector in public DNS and understand the TXT or CNAME result.">
+  <meta property="og:url" content="https://dat2503.github.io/dkim-selector-checker/">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="./">Valoire Tools <span>/ DKIM</span></a></header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">FREE PUBLIC DNS LOOKUP</p>
+      <h1>DKIM selector checker</h1>
+      <p class="intro">Enter the signing domain and selector from a DKIM-Signature header or your email provider. See exactly what public DNS publishes at <code>selector._domainkey.domain</code>.</p>
+    </section>
+    <section class="panel" aria-labelledby="lookup-heading">
+      <h2 id="lookup-heading">Check a selector</h2>
+      <form>
+        <div class="fields">
+          <label>Domain <span>For example, example.com</span><input name="domain" type="text" required autocomplete="off" spellcheck="false" placeholder="example.com"></label>
+          <label>Selector <span>The s= value, for example, google</span><input name="selector" type="text" required autocomplete="off" spellcheck="false" placeholder="google"></label>
+        </div>
+        <button type="submit">Check DKIM DNS →</button>
+      </form>
+      <div id="result" class="result" role="status" aria-live="polite"></div>
+      <p class="privacy">Lookup requests go from your browser to Google Public DNS. This site has no account, tracking, or paid lookup service.</p>
+    </section>
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">What the result means</h2>
+      <div class="cards">
+        <article><h3>TXT key found</h3><p>The selector publishes a DKIM public key. That alone does not confirm that a particular email was signed correctly.</p></article>
+        <article><h3>CNAME path</h3><p>Some providers point a selector to another DNS name. The checker follows up to five aliases and displays the path.</p></article>
+        <article><h3>Missing or revoked</h3><p>No record may mean the selector is wrong, unpublished, or still propagating. An empty <code>p=</code> means the key was revoked.</p></article>
+      </div>
+      <h2>Find your selector</h2>
+      <p>Look for the <code>s=</code> value in a message's <code>DKIM-Signature</code> header. Use its <code>d=</code> value as the domain. You can also get both values from your sending provider's DKIM setup instructions. There is no reliable DNS query for every selector a domain might use.</p>
+      <h2>Scope and limits</h2>
+      <p>This tool checks public DNS for one name. It does not possess the original message, verify the signature or body hash, test sending configuration, or establish DMARC alignment. DNS caches and temporary failures can affect results. Multiple TXT records at the selector are ambiguous under the DKIM specification.</p>
+      <p>See <a href="https://datatracker.ietf.org/doc/html/rfc6376#section-3.6.2">RFC 6376, section 3.6.2</a> for DNS key lookup rules. For DMARC policy setup, use the <a href="https://dmarc-record-generator.pages.dev/">DMARC record generator</a>. Explore other utilities at <a href="https://tools.valoire.studio/">Valoire Tools</a>.</p>
+    </section>
+  </main>
+  <footer>Free DKIM DNS lookup · <a href="https://github.com/dat2503/dkim-selector-checker">Source on GitHub</a></footer>
+</body>
+</html>
