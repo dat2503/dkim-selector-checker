@@ -58,3 +58,11 @@ test('stops CNAME loops and excludes unrelated answer names', async () => {
   assert.equal(result.status, 'error');
   assert.match(result.detail, /loop/);
 });
+
+test('preserves the CNAME path when the alias target is NXDOMAIN', async () => {
+  const result = await checkSelector('example.com', 'mail', async (name) => name === 'mail._domainkey.example.com'
+    ? { Status: 3, Answer: [{ name, type: 5, data: 'gone.example.net.' }] }
+    : { Status: 3, Answer: [] });
+  assert.equal(result.status, 'missing');
+  assert.deepEqual(result.aliases, [{ from: 'mail._domainkey.example.com', to: 'gone.example.net' }]);
+});

@@ -91,13 +91,13 @@ export async function checkSelector(domainInput, selectorInput, query = googleDn
     seen.add(folded);
     const data = await query(current);
     if (data.TC) return { ...input, status: 'error', detail: 'DNS response was truncated; try again later.', aliases };
-    if (data.Status === 3) return { ...input, status: 'missing', detail: `DNS reports NXDOMAIN for ${current}.`, aliases };
-    if (data.Status !== 0) return { ...input, status: 'error', detail: `DNS lookup failed with status ${data.Status}; try again later.`, aliases };
+    if (data.Status !== 0 && data.Status !== 3) return { ...input, status: 'error', detail: `DNS lookup failed with status ${data.Status}; try again later.`, aliases };
     const answers = data.Answer ?? [];
     const owner = `${current.toLowerCase().replace(/\.$/, '')}.`;
     const atOwner = answers.filter((rr) => String(rr.name ?? '').toLowerCase().replace(/\.$/, '') + '.' === owner);
     const txt = atOwner.filter((rr) => rr.type === 16);
     const cnames = atOwner.filter((rr) => rr.type === 5);
+    if (data.Status === 3 && !cnames.length) return { ...input, status: 'missing', detail: `DNS reports NXDOMAIN for ${current}.`, aliases };
     if (txt.length && cnames.length) return { ...input, status: 'error', detail: 'DNS returned both TXT and CNAME at the same name.', aliases };
     if (txt.length) {
       const records = txt.map((rr) => {
